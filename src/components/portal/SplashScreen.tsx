@@ -8,6 +8,7 @@ export { useSplash };
 export function SplashProvider({ children }: { children: ReactNode }) {
   const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
+  const [startup, setStartup] = useState(true);
 
   useEffect(() => {
     // Initial entrance animation whenever the page loads or reloads
@@ -26,6 +27,7 @@ export function SplashProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const triggerSplash = (onComplete?: () => void) => {
+    setStartup(false);
     setVisible(true);
     setFading(false);
 
@@ -46,6 +48,7 @@ export function SplashProvider({ children }: { children: ReactNode }) {
       <div
         className={cn(
           "fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#0C0C0E] text-white transition-all duration-700 select-none",
+          startup && "animate-splash-dismiss",
           fading ? "opacity-0 pointer-events-none scale-[1.04]" : "opacity-100 scale-100",
           !visible && "hidden",
         )}

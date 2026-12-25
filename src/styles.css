@@ -160,6 +160,19 @@
   }
 }
 
+.animate-splash-dismiss {
+  animation: splash-dismiss 700ms ease 800ms forwards;
+}
+
+@keyframes splash-dismiss {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: scale(1.04);
+  }
+}
+
 .animate-orbit {
   animation: orbit-spin 2.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
@@ -211,5 +224,4 @@
 .animate-beam-sweep {
   animation: beam-sweep 1.6s ease-in-out infinite;
 }
-
 
