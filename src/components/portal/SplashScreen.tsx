@@ -6,18 +6,18 @@ import { cn } from "@/lib/utils";
 export { useSplash };
 
 export function SplashProvider({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
     // Initial entrance animation whenever the page loads or reloads
     const fadeTimer = setTimeout(() => {
       setFading(true);
-    }, 650);
+    }, 1000);
 
     const closeTimer = setTimeout(() => {
       setVisible(false);
-    }, 900);
+    }, 1500);
 
     return () => {
       clearTimeout(fadeTimer);
