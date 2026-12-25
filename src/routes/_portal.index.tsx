@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useMemo, useState, useEffect } from "react";
 import {
   ArrowUpRight,
   Building2,
@@ -36,7 +36,7 @@ import prop2Img from "@/assets/update-structure.jpg";
 import prop3Img from "@/assets/update-amenities.jpg";
 import propThumb1Img from "@/assets/prop-thumb-1.png";
 import propThumb2Img from "@/assets/prop-thumb-2.png";
-import heroBuildingImg from "@/assets/hero-building-clean.webp";
+import heroBuildingImg from "@/assets/hero-building-clean.png";
 
 export const Route = createFileRoute("/_portal/")({
   head: () => ({
@@ -67,6 +67,9 @@ function MiniSparkline({ heights }: { heights: number[] }) {
 }
 
 function DashboardView() {
+  // Set after load: server (UTC) and browser time differ
+  const [hello, setHello] = useState("Welcome");
+  useEffect(() => setHello(greeting()), []);
   const [towerFilter, setTowerFilter] = useState("Tower B");
   const [categoryFilter, setCategoryFilter] = useState("All Categories");
   const [statusFilter, setStatusFilter] = useState("All Statuses");
@@ -208,7 +211,7 @@ function DashboardView() {
             <div className="flex items-center gap-2">
               <span className="size-2 rounded-full bg-[#10B981] animate-pulse" />
               <p className="text-xs font-semibold tracking-wider text-[#71717A] uppercase">
-                {greeting()}, {customer.firstName} • {property.project}
+                {hello}, {customer.firstName} • {property.project}
               </p>
             </div>
             <div className="flex items-baseline gap-10 sm:gap-14 mt-2">
@@ -265,8 +268,6 @@ function DashboardView() {
             <img
               src={heroBuildingImg}
               alt={`${property.project} ${property.tower}`}
-              fetchPriority="high"
-              decoding="async"
               className="w-full h-full object-contain object-bottom filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.05)]"
             />
           </div>
@@ -441,8 +442,6 @@ function DashboardView() {
                   <img
                     src={card.image}
                     alt={card.title}
-                    loading="lazy"
-                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-2 right-2 flex items-center gap-1.5 z-10">
