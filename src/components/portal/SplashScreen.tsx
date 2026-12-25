@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 export { useSplash };
 
 export function SplashProvider({ children }: { children: ReactNode }) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   const [fading, setFading] = useState(false);
 
   useEffect(() => {
