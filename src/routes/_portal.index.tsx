@@ -36,7 +36,7 @@ import prop2Img from "@/assets/update-structure.jpg";
 import prop3Img from "@/assets/update-amenities.jpg";
 import propThumb1Img from "@/assets/prop-thumb-1.png";
 import propThumb2Img from "@/assets/prop-thumb-2.png";
-import heroBuildingImg from "@/assets/hero-building-clean.png";
+import heroBuildingImg from "@/assets/hero-building-clean.webp";
 
 export const Route = createFileRoute("/_portal/")({
   head: () => ({
@@ -265,6 +265,8 @@ function DashboardView() {
             <img
               src={heroBuildingImg}
               alt={`${property.project} ${property.tower}`}
+              fetchPriority="high"
+              decoding="async"
               className="w-full h-full object-contain object-bottom filter drop-shadow-[0_12px_24px_rgba(0,0,0,0.05)]"
             />
           </div>
@@ -439,6 +441,8 @@ function DashboardView() {
                   <img
                     src={card.image}
                     alt={card.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-2 right-2 flex items-center gap-1.5 z-10">

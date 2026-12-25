@@ -13,11 +13,11 @@ export function SplashProvider({ children }: { children: ReactNode }) {
     // Initial entrance animation whenever the page loads or reloads
     const fadeTimer = setTimeout(() => {
       setFading(true);
-    }, 1500);
+    }, 650);
 
     const closeTimer = setTimeout(() => {
       setVisible(false);
-    }, 2100);
+    }, 900);
 
     return () => {
       clearTimeout(fadeTimer);
@@ -35,7 +35,7 @@ export function SplashProvider({ children }: { children: ReactNode }) {
       setTimeout(() => {
         setVisible(false);
       }, 500);
-    }, 1100);
+    }, 650);
   };
 
   return (
